@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-outfit), 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-kaushan), 'Kaushan Script', cursive;
+
+  --color-espresso: var(--espresso);
+  --color-chocolate: var(--chocolate);
+  --color-cream: var(--cream);
+  --color-peach: var(--peach);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-text: var(--primary-text);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  --espresso: #180d07;
+  --chocolate: #281306;
+  --cream: #fff0dc;
+  --peach: #ffd4af;
+
+  --background: var(--cream);
+  --foreground: var(--chocolate);
+  --card: #fff8ee;
+  --card-foreground: var(--chocolate);
+  --popover: #fff8ee;
+  --popover-foreground: var(--chocolate);
+  --primary: #f26a1b;
+  --primary-foreground: var(--espresso);
+  --primary-text: #b53f00;
+  --secondary: var(--peach);
+  --secondary-foreground: var(--chocolate);
+  --muted: #fbe3c6;
+  --muted-foreground: #6b4a33;
+  --accent: var(--peach);
+  --accent-foreground: var(--chocolate);
+  --destructive: #c2311b;
+  --border: #f1cfa6;
+  --input: #f1cfa6;
+  --ring: #f26a1b;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neon-blink {
+  0%, 35%, 52%, 65%, 80%, 100% {
+    opacity: 0;
+  }
+  38%, 49%, 68%, 77% {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes menu-float-3d {
+  0%, 100% {
+    transform: rotateY(-5deg) rotateX(2deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(5deg) rotateX(-1.5deg) translateY(-6px);
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.neon-blink {
+  animation: neon-blink 3.8s ease-in-out infinite;
+}
+
+.marquee-ltr {
+  will-change: transform;
+}
+
+.menu-card-3d-float {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-ltr {
+    animation: marquee-ltr 40s linear infinite;
+  }
+  .menu-card-3d-float {
+    animation: menu-float-3d 7s ease-in-out infinite;
+  }
+}
+
+.menu-card-3d-stage:hover .menu-card-3d-float,
+.menu-card-3d-stage:focus-within .menu-card-3d-float {
+  animation-play-state: paused;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 13, 7, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.marquee-ltr[data-paused='true'],
+.marquee-wrap:hover .marquee-ltr,
+.marquee-wrap:focus-within .marquee-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .neon-blink {
+    animation: none;
+    opacity: 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
