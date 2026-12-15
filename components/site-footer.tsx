@@ -42,8 +42,28 @@ export function SiteFooter() {
           </li>
         </ul>
       </div>
-      <div className="border-t border-cream/10 px-6 py-5 text-center text-xs tracking-[0.25em] text-cream/50 uppercase">
-        Good Food · Good Vibes · Always Fried and Frossted
+      <div className="border-t border-cream/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-4 px-6 py-5 md:flex-row md:justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <div className="hidden lg:block" aria-hidden="true" />
+          <p className="text-center text-xs tracking-[0.25em] text-cream/50 uppercase">
+            Good Food · Good Vibes · Always Fried and Frossted
+          </p>
+          <div className="flex items-center justify-center gap-2.5 lg:justify-end">
+            <span className="whitespace-nowrap text-[11px] tracking-[0.18em] text-cream/55 uppercase">
+              Designed by
+            </span>
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
+              <Image
+                src="/images/designed-by-logo.png"
+                alt="Designer studio logo"
+                width={256}
+                height={256}
+                sizes="24px"
+                className="size-full object-contain"
+              />
+            </span>
+          </div>
+        </div>
       </div>
     </footer>
   )
